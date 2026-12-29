@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8NJRl8bO1iS8KWUZ3JlI5nyJFDseWKQIpMPc38wwb+0='; style-src 'sha256-xNMxk0xRo1jfLphJWjcOiDcJcu3TPKb+1RbQGYcXICI='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Things Told: family stories</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #FAF7F2;
+      color: #22201E;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2F523E; }
+    h1, h2, h3 { font-family: Georgia, "Iowan Old Style", serif; margin: 0; }
+    h1 { font-size: 32px; line-height: 1.2; }
+    .invite { font-size: 18px; line-height: 1.5; margin: 10px 0 0; }
+    .muted { color: #6C665F; font-size: 15px; line-height: 1.5; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #EAE3D7;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid #EAE3D7;
+      background: #EFE8DC;
+      color: #22201E;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: #2F523E; color: #FFFFFF; border-color: #2F523E; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 14px; border: 1px solid #EAE3D7; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .meta-item { background: #FAF7F2; border-radius: 12px; padding: 10px 12px; }
+    .meta-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: #6C665F; font-weight: 700; }
+    .meta-val { font-size: 14px; font-weight: 600; margin-top: 3px; }
+    .story { border-top: 1px solid #EAE3D7; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .story-text { font-family: Georgia, serif; font-size: 16px; line-height: 1.6; margin: 0; }
+    .story-photo { width: 100%; height: 300px; object-fit: contain; background: #FAF7F2; border-radius: 14px; border: 1px solid #EAE3D7; }
+    audio { width: 100%; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid #EAE3D7;
+      background: #FAF7F2;
+      color: #22201E;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2F523E; color: #FFFFFF; }
+    .btn-voice { background: #C86446; color: #FFFFFF; }
+    .btn-secondary { background: #EFE8DC; color: #22201E; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .status { font-size: 14px; font-weight: 600; color: #2F523E; }
+    .error { color: #B84A39; }
+    button:disabled, input:disabled, textarea:disabled { opacity: 0.55; cursor: default; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="root" class="container">
+    <div class="brand">Things Told</div>
+    <div id="headerArea"></div>
+    <div id="collectionBar" class="pills hidden"></div>
+    <div id="heirloomArea"></div>
+    <div id="contributeCard" class="card hidden">
+      <h2 id="formTitle">Your memory</h2>
+      <p class="muted">Write it, record it, or add an old photo. No account needed.</p>
+      <input id="authorName" type="text" placeholder="Your name (e.g., Aunt Linda)" maxlength="120" />
+      <input id="authorRelation" type="text" placeholder="Relationship (optional, e.g., Sister)" maxlength="80" />
+      <textarea id="storyText" placeholder="What do you remember about it?"></textarea>
+      <div class="row">
+        <button id="recBtn" type="button" class="btn btn-voice">Record my voice</button>
+        <label class="btn btn-secondary" for="photoInput">Add an old photo</label>
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+      </div>
+      <div id="attachInfo" class="muted"></div>
+      <audio id="recPreview" controls class="hidden"></audio>
+      <button id="submitBtn" type="button" class="btn btn-primary">Save my memory</button>
+      <div id="formStatus" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const root = document.getElementById('root');
+      const token = encodeURIComponent(new URLSearchParams(location.search).get('id') || '');
+      const headerArea = document.getElementById('headerArea');
+      const collectionBar = document.getElementById('collectionBar');
+      const heirloomArea = document.getElementById('heirloomArea');
+      const contributeCard = document.getElementById('contributeCard');
+      const recBtn = document.getElementById('recBtn');
+      const recPreview = document.getElementById('recPreview');
+      const photoInput = document.getElementById('photoInput');
+      const attachInfo = document.getElementById('attachInfo');
+      const formStatus = document.getElementById('formStatus');
+
+      let payload = null;
+      let activeHeirloom = null;
+      let recorder = null;
+      let recChunks = [];
+      let recordedBlob = null;
+      let recStartedAt = 0;
+      let recSeconds = 0;
+      // Unsent text, recording and photo stay with the object they are about
+      const drafts = {};
+      const storyText = document.getElementById('storyText');
+
+      function showStatus(text, isError) {
+        formStatus.textContent = text;
+        formStatus.classList.toggle('error', Boolean(isError));
+      }
+
+      function showDraft() {
+        const draft = drafts[activeHeirloom.id] || {};
+        storyText.value = draft.text || '';
+        recordedBlob = draft.audio || null;
+        recSeconds = draft.seconds || 0;
+        photoFile = draft.photo || null;
+        photoInput.value = '';
+        recPreview.classList.toggle('hidden', !recordedBlob);
+        if (recordedBlob) recPreview.src = URL.createObjectURL(recordedBlob);
+        describeAttachments();
+      }
+
+      function hasDraft(item) {
+        const draft = drafts[item.id];
+        const isOpen = activeHeirloom && activeHeirloom.id === item.id;
+        return Boolean(!isOpen && draft && (draft.text.trim() || draft.audio || draft.photo));
+      }
+
+      function describeAttachments() {
+        attachInfo.textContent = [
+          recordedBlob ? 'Your recording is ready.' : '',
+          photoFile ? 'Photo added: ' + photoFile.name : '',
+        ].filter(Boolean).join(' ');
+      }
+
+      // Nothing may change while a memory is on its way, or it could be lost or land on another object
+      function setSaving(saving) {
+        contributeCard.querySelectorAll('input, textarea, button').forEach((field) => { field.disabled = saving; });
+        collectionBar.querySelectorAll('button').forEach((button) => { button.disabled = saving; });
+      }
+
+      function switchTo(item) {
+        if (item.id === activeHeirloom.id) return;
+        if (recorder && recorder.state === 'recording') {
+          showStatus('Please stop the recording first.', true);
+          formStatus.scrollIntoView({ block: 'center' });
+          return;
+        }
+        drafts[activeHeirloom.id] = {
+          text: storyText.value, audio: recordedBlob, seconds: recSeconds, photo: photoFile,
+        };
+        activeHeirloom = item;
+        showStatus('');
+        render();
+        showDraft();
+      }
+
+      let photoFile = null;
+      storyText.addEventListener('input', () => showStatus(''));
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      async function loadShare() {
+        const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token);
+        if (!res.ok) throw new Error('This share link is no longer active.');
+        payload = await res.json();
+        render();
+      }
+
+      function renderHeirloom(h) {
+        activeHeirloom = h;
+        heirloomArea.replaceChildren();
+
+        const card = el('div', 'card');
+        card.appendChild(el('h1', '', h.title));
+
+        if (h.photos && h.photos.length > 0) {
+          const gal = el('div', 'gallery');
+          h.photos.forEach((p) => {
+            const img = document.createElement('img');
+            img.src = p.url;
+            img.alt = p.caption || h.title;
+            gal.appendChild(img);
+          });
+          card.appendChild(gal);
+        }
+
+        const metaFields = [
+          ['Era', h.era],
+          ['Origin', h.origin],
+          ['Original Owner', h.originalOwner],
+        ].filter((pair) => pair[1]);
+
+        if (metaFields.length > 0) {
+          const grid = el('div', 'meta-grid');
+          metaFields.forEach(([k, v]) => {
+            const box = el('div', 'meta-item');
+            box.appendChild(el('div', 'meta-label', k));
+            box.appendChild(el('div', 'meta-val', v));
+            grid.appendChild(box);
+          });
+          card.appendChild(grid);
+        }
+
+        if (h.careInstructions) {
+          const care = el('div', 'meta-item');
+          care.appendChild(el('div', 'meta-label', 'Care Instructions'));
+          care.appendChild(el('div', 'meta-val', h.careInstructions));
+          card.appendChild(care);
+        }
+
+        heirloomArea.appendChild(card);
+
+        const timeline = el('div', 'card');
+        timeline.appendChild(el('h2', '', 'Stories (' + (h.stories ? h.stories.length : 0) + ')'));
+        if (!h.stories || h.stories.length === 0) {
+          timeline.appendChild(el('p', 'muted', payload.allowContributions ? 'No stories yet. Yours can be the first.' : 'No stories yet.'));
+        } else {
+          h.stories.forEach((s) => {
+            const row = el('div', 'story');
+            const byline = s.authorRelation ? s.authorName + ' · ' + s.authorRelation : s.authorName;
+            row.appendChild(el('div', 'meta-label', byline));
+            if (s.audioUrl) {
+              const audio = document.createElement('audio');
+              audio.controls = true;
+              audio.src = s.audioUrl;
+              row.appendChild(audio);
+            }
+            if (s.photoUrl) {
+              const img = document.createElement('img');
+              img.className = 'story-photo';
+              img.src = s.photoUrl;
+              img.alt = 'Shared family photo';
+              row.appendChild(img);
+            }
+            const isStandIn =
+              (s.audioUrl && s.cleanedStory.startsWith('Spoken memory from ')) ||
+              (s.photoUrl && s.cleanedStory.startsWith('Historical photo shared by '));
+            if (!isStandIn) row.appendChild(el('p', 'story-text', s.cleanedStory));
+            timeline.appendChild(row);
+          });
+        }
+        heirloomArea.appendChild(timeline);
+      }
+
+      function render() {
+        headerArea.replaceChildren();
+        collectionBar.replaceChildren();
+        const named = payload.ownerDisplayName && payload.ownerDisplayName !== 'Family';
+        const asker = named ? payload.ownerDisplayName : 'Your family';
+
+        if (payload.kind === 'collection_share') {
+          if (payload.collection.coverPhotoUrl) {
+            const coverImg = document.createElement('img');
+            coverImg.src = payload.collection.coverPhotoUrl;
+            coverImg.alt = payload.collection.name;
+            coverImg.style.width = '100%';
+            coverImg.style.maxHeight = '240px';
+            coverImg.style.objectFit = 'cover';
+            coverImg.style.borderRadius = '20px';
+            coverImg.style.marginBottom = '12px';
+            headerArea.appendChild(coverImg);
+          }
+          headerArea.appendChild(el('h2', '', payload.collection.name));
+          if (payload.collection.description) {
+            headerArea.appendChild(el('p', 'muted', payload.collection.description));
+          }
+          collectionBar.classList.remove('hidden');
+          const items = payload.heirlooms || [];
+          // Look it up again: after saving, the reloaded copy has the new story
+          activeHeirloom = items.find((x) => activeHeirloom && x.id === activeHeirloom.id) || items[0] || null;
+          if (payload.allowContributions && items.length > 0) {
+            const things = items.length === 1 ? 'this heirloom' : 'these ' + items.length + ' things';
+            headerArea.appendChild(el('p', 'invite', asker + ' would like to know the stories behind ' + things + '. Pick one and tell what you remember.'));
+          }
+          items.forEach((item) => {
+            const btn = el('button', 'pill' + (activeHeirloom && activeHeirloom.id === item.id ? ' active' : ''), item.title + (hasDraft(item) ? ' · not saved yet' : item.stories.length === 0 ? ' · no story yet' : ''));
+            btn.type = 'button';
+            btn.addEventListener('click', () => switchTo(item));
+            collectionBar.appendChild(btn);
+          });
+          if (activeHeirloom) renderHeirloom(activeHeirloom);
+        } else {
+          collectionBar.classList.add('hidden');
+          if (payload.allowContributions) {
+            headerArea.appendChild(el('p', 'invite', asker + ' would like to hear what you remember about this heirloom.'));
+          }
+          renderHeirloom(payload.heirloom);
+        }
+
+        contributeCard.classList.toggle('hidden', !payload.allowContributions || !activeHeirloom);
+        if (activeHeirloom) {
+          document.getElementById('formTitle').textContent = 'Your memory of “' + activeHeirloom.title + '”';
+        }
+      }
+
+      recBtn.addEventListener('click', async () => {
+        formStatus.textContent = '';
+        formStatus.classList.remove('error');
+        if (recorder && recorder.state === 'recording') {
+          recorder.stop();
+          recBtn.textContent = 'Record my voice';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          // Prefer AAC: iPhones cannot play WebM recordings in the app
+          const mime = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm', 'audio/mp4']
+            .find((type) => MediaRecorder.isTypeSupported(type)) || '';
+          recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+          recorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            recordedBlob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+            // A blocked or muted microphone gives an empty file
+            if (recordedBlob.size < 500) {
+              recordedBlob = null;
+              recPreview.classList.add('hidden');
+              attachInfo.textContent = '';
+              formStatus.textContent = 'We could not hear anything. Please check your microphone and try again.';
+              formStatus.classList.add('error');
+              return;
+            }
+            recSeconds = Math.max(1, Math.round((Date.now() - recStartedAt) / 1000));
+            recPreview.src = URL.createObjectURL(recordedBlob);
+            recPreview.classList.remove('hidden');
+            describeAttachments();
+          };
+          recStartedAt = Date.now();
+          recorder.start();
+          recBtn.textContent = 'Stop Recording';
+        } catch {
+          formStatus.textContent = 'Microphone permission is required to record audio.';
+          formStatus.classList.add('error');
+        }
+      });
+
+      photoInput.addEventListener('change', () => {
+        photoFile = (photoInput.files && photoInput.files[0]) || photoFile;
+        describeAttachments();
+      });
+
+      document.getElementById('submitBtn').addEventListener('click', async () => {
+        if (!activeHeirloom) return;
+        const authorName = document.getElementById('authorName').value.trim();
+        const authorRelation = document.getElementById('authorRelation').value.trim();
+        const text = document.getElementById('storyText').value.trim();
+
+        formStatus.classList.remove('error');
+        if (!authorName) {
+          formStatus.textContent = 'Please enter your name.';
+          formStatus.classList.add('error');
+          return;
+        }
+        if (recorder && recorder.state === 'recording') {
+          formStatus.textContent = 'Please stop the recording first.';
+          formStatus.classList.add('error');
+          return;
+        }
+        if (!text && !recordedBlob && !photoFile) {
+          formStatus.textContent = 'Please write a memory, record a voice note, or attach a photo.';
+          formStatus.classList.add('error');
+          return;
+        }
+
+        setSaving(true);
+        formStatus.textContent = 'Saving your memory…';
+        try {
+          const form = new FormData();
+          form.append('authorName', authorName);
+          if (authorRelation) form.append('authorRelation', authorRelation);
+          if (text) form.append('text', text);
+          form.append('heirloomId', activeHeirloom.id);
+          if (recordedBlob) {
+            form.append('audio', recordedBlob, 'memory.webm');
+            form.append('durationSec', String(recSeconds));
+          }
+          if (photoFile) {
+            form.append('photo', photoFile, photoFile.name);
+          }
+
+          const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token + '/contributions', {
+            method: 'POST',
+            body: form,
+          });
+          if (!res.ok) throw new Error('Could not publish memory');
+
+          document.getElementById('storyText').value = '';
+          delete drafts[activeHeirloom.id];
+          showDraft();
+          showStatus('Thank you! Your memory of “' + activeHeirloom.title + '” is saved.');
+          await loadShare().catch(() => {});
+          // The new story above pushes the form down
+          formStatus.scrollIntoView({ block: 'center' });
+        } catch {
+          formStatus.textContent = 'That did not save. Everything you entered is still here, so please try again.';
+          formStatus.classList.add('error');
+        } finally {
+          setSaving(false);
+        }
+      });
+
+      try {
+        await loadShare();
+      } catch (err) {
+        headerArea.appendChild(el('h1', '', 'Link Unavailable'));
+        headerArea.appendChild(el('p', 'muted', err.message));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GgHTFfX10HN5Y1KiJ7Fm6FFUNIPm3v03spi54kcoACo='; style-src 'sha256-34MQOeoz7ncoWbHDW4sOH6PXEfIVhMPzj3cxvCYeGZI='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta property="og:title" content="A gift is waiting for you" />
+  <meta property="og:description" content="Something from the family, and the story behind it." />
+  <meta name="referrer" content="no-referrer" />
+  <title>A gift for you</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #FAF7F2; color: #22201E;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      font-size: 18px; line-height: 1.55; overflow-wrap: anywhere;
+    }
+    main { max-width: 560px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1, h2, .serif { font-family: "Playfair Display", Georgia, "Iowan Old Style", serif; }
+    h1, h2, p { margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #C86446; outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .muted { color: #6C665F; }
+    .preview { background: #EFE8DC; border-radius: 12px; padding: 10px 14px; font-size: 15px; text-align: center; margin-bottom: 20px; }
+
+    #wrapped { min-height: calc(100vh - 96px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+    #wrapped h1 { font-size: 36px; line-height: 1.2; }
+    .occasion { font-size: 20px; font-style: italic; color: #6C665F; margin-top: 6px; }
+    .parcel { position: relative; width: 220px; height: 190px; border: 0; padding: 0; background: transparent; }
+    .box { position: absolute; left: 10px; right: 10px; top: 52px; bottom: 0; background: #2F523E; border-radius: 6px; overflow: hidden; }
+    .lid { position: absolute; left: 0; right: 0; top: 26px; height: 40px; background: #3A644C; border-radius: 6px; transition: transform .7s ease, opacity .7s ease; }
+    .band { position: absolute; left: 50%; width: 26px; margin-left: -13px; top: 0; bottom: 0; background: #C86446; }
+    .bow { position: absolute; left: 50%; top: 0; width: 84px; margin-left: -42px; height: 30px; }
+    .bow i { position: absolute; top: 0; width: 40px; height: 28px; border: 8px solid #C86446; }
+    .bow i:first-child { left: 0; border-radius: 60% 40% 10% 60%; }
+    .bow i:last-child { right: 0; border-radius: 40% 60% 60% 10%; }
+    .opening .lid { transform: translateY(-70px) rotate(-7deg); opacity: 0; }
+    .open-btn, .send-btn { min-height: 58px; padding: 14px 34px; border: 0; border-radius: 16px; background: #2F523E; color: #FFF; font-weight: 600; font-size: 19px; }
+
+    #story:focus { outline: none; }
+    #story { display: flex; flex-direction: column; gap: 32px; }
+    .note { text-align: center; padding: 20px 8px 4px; }
+    .note .message { font-size: 25px; line-height: 1.45; white-space: pre-wrap; }
+    .note .from { margin-top: 16px; font-size: 18px; color: #6C665F; }
+    .collection { text-align: center; }
+    .collection h2 { font-size: 32px; line-height: 1.2; }
+    .collection img { width: 100%; border-radius: 18px; display: block; margin-bottom: 18px; }
+    .collection ul { list-style: none; margin: 14px 0 0; padding: 0; }
+    .collection a { display: inline-block; padding: 11px 6px; color: #2F523E; font-weight: 600; }
+    .object ~ .object { border-top: 3px double #CFC5B4; padding-top: 40px; margin-top: 12px; }
+    .itemcare { color: #6C665F; border-top: 1px solid #EAE3D7; padding-top: 18px; }
+    .itemcare b { color: #22201E; }
+    .object h2 { font-size: 34px; line-height: 1.2; }
+    .object img { width: 100%; border-radius: 18px; display: block; margin-bottom: 18px; }
+    .facts { margin-top: 6px; color: #6C665F; }
+    .voice { border-top: 1px solid #EAE3D7; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .voice h3 { margin: 0; font-size: 18px; color: #A14A30; }
+    .voice audio { width: 100%; }
+    .voice img { width: 100%; border-radius: 14px; }
+    .voice p { font-size: 20px; line-height: 1.6; white-space: pre-wrap; }
+    .care, .thanks { background: #FFF; border: 1px solid #EAE3D7; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .care h2, .thanks h2 { font-size: 23px; }
+    textarea { width: 100%; min-height: 110px; padding: 14px; border: 1px solid #CFC5B4; border-radius: 12px; font: inherit; background: #FAF7F2; color: inherit; }
+    .error { color: #B84A39; font-weight: 600; }
+    @media (prefers-reduced-motion: no-preference) {
+      #story.reveal > * { animation: rise .8s ease both; }
+      #story.reveal > *:nth-child(2) { animation-delay: .5s; }
+      #story.reveal > *:nth-child(n+3) { animation-delay: .9s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    }
+    @media (prefers-reduced-motion: reduce) { .lid { transition: none; } }
+  </style>
+</head>
+<body>
+  <main id="root">
+    <div id="previewNote" class="preview hidden">Preview. This will not count as opened.</div>
+
+    <section id="wrapped">
+      <div>
+        <h1 id="forName">One moment…</h1>
+        <p id="occasion" class="occasion serif"></p>
+      </div>
+      <button id="parcel" class="parcel hidden" type="button" aria-label="Open your gift">
+        <span class="box"><span class="band"></span></span>
+        <span class="lid"><span class="band"></span></span>
+        <span class="bow"><i></i><i></i></span>
+      </button>
+      <p id="fromLine" class="muted"></p>
+      <p id="lockedNote" class="hidden"></p>
+      <button id="openBtn" class="open-btn hidden" type="button">Open your gift</button>
+    </section>
+
+    <div id="story" class="hidden" tabindex="-1"></div>
+  </main>
+
+  <script>
+    (async function () {
+      const root = document.getElementById('root');
+      const api = 'https://things-told-909078312097.us-central1.run.app/api/public/shares/' + encodeURIComponent(new URLSearchParams(location.search).get('id') || '');
+      const previewKey = new URLSearchParams(location.search).get('preview');
+      const wrapped = document.getElementById('wrapped');
+      const story = document.getElementById('story');
+      const parcel = document.getElementById('parcel');
+      const openBtn = document.getElementById('openBtn');
+      const forName = document.getElementById('forName');
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
+      function image(src, alt) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = alt;
+        return img;
+      }
+
+      let gift;
+      try {
+        const res = await fetch(api + (previewKey ? '?preview=' + encodeURIComponent(previewKey) : ''));
+        if (res.status === 404) {
+          forName.textContent = 'This gift is no longer available';
+          document.getElementById('fromLine').textContent = 'Please ask the person who sent it for a new link.';
+          return;
+        }
+        if (!res.ok) throw new Error('failed');
+        gift = await res.json();
+        if (gift.kind !== 'gift') throw new Error('not a gift');
+      } catch {
+        forName.textContent = 'Your gift could not be loaded';
+        document.getElementById('fromLine').textContent = 'Check your connection, then reload this page.';
+        return;
+      }
+
+      if (gift.notReady) {
+        forName.textContent = 'This gift is not ready yet';
+        document.getElementById('fromLine').textContent =
+          gift.ownerDisplayName + ' is still wrapping it. Please try this link again later.';
+        return;
+      }
+
+      const isPreview = gift.preview;
+      document.getElementById('previewNote').classList.toggle('hidden', !isPreview);
+      forName.textContent = 'For ' + gift.recipientName;
+      document.getElementById('occasion').textContent = gift.occasion || '';
+      document.getElementById('fromLine').textContent = 'From ' + gift.ownerDisplayName;
+      parcel.classList.remove('hidden');
+
+      if (gift.locked) {
+        const opensAt = new Date(gift.opensAt);
+        // Where the recipient lives the day may start at another hour
+        const atMidnight = opensAt.getHours() === 0 && opensAt.getMinutes() === 0;
+        const day = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        const when = opensAt.toLocaleString('en', atMidnight ? day : Object.assign({ hour: 'numeric', minute: '2-digit' }, day));
+        parcel.disabled = true;
+        parcel.setAttribute('aria-label', 'Your gift, still wrapped');
+        const lockedNote = document.getElementById('lockedNote');
+        lockedNote.textContent = 'You can open it on ' + when + '. Keep this link until then.';
+        lockedNote.classList.remove('hidden');
+        const wait = () => {
+          const left = opensAt.getTime() - Date.now();
+          if (left <= 0) location.reload();
+          else setTimeout(wait, Math.min(left + 1000, 3600000));
+        };
+        wait();
+        return;
+      }
+      if (isPreview && gift.opensAt) {
+        document.getElementById('previewNote').textContent =
+          'Preview. For ' + gift.recipientName + ' it stays wrapped until the opening date.';
+      }
+      openBtn.classList.remove('hidden');
+
+      function buildStory() {
+        if (gift.giftMessage) {
+          const note = el('section', 'note');
+          note.appendChild(el('p', 'message serif', gift.giftMessage));
+          note.appendChild(el('p', 'from', gift.ownerDisplayName));
+          story.appendChild(note);
+        }
+
+        const many = Boolean(gift.collection);
+        if (many) story.appendChild(buildCollection());
+        gift.heirlooms.forEach((h, i) => buildHeirloom(h, i, many));
+        story.appendChild(buildThanks());
+      }
+
+      function buildCollection() {
+        const c = gift.collection;
+        const intro = el('section', 'collection');
+        if (c.coverPhotoUrl) intro.appendChild(image(c.coverPhotoUrl, c.name));
+        intro.appendChild(el('h2', '', c.name));
+        if (c.description) intro.appendChild(el('p', 'facts', c.description));
+        const list = document.createElement('ul');
+        gift.heirlooms.forEach((h, i) => {
+          const link = el('a', '', h.title);
+          link.href = '#item-' + i;
+          const row = document.createElement('li');
+          row.appendChild(link);
+          list.appendChild(row);
+        });
+        intro.appendChild(list);
+        return intro;
+      }
+
+      function buildHeirloom(h, index, many) {
+        const object = el('section', 'object');
+        object.id = 'item-' + index;
+        h.photos.forEach((p) => object.appendChild(image(p.url, p.caption || h.title)));
+        object.appendChild(el('h2', '', h.title));
+        const facts = [h.originalOwner ? 'Once belonged to ' + h.originalOwner : '', h.era, h.origin].filter(Boolean);
+        if (facts.length) object.appendChild(el('p', 'facts', facts.join(' · ')));
+        story.appendChild(object);
+
+        // Oldest first, so the memories read in the order the family told them
+        h.stories.slice().reverse().forEach((s) => {
+          const block = el('section', 'voice');
+          block.appendChild(el('h3', '', s.authorName + (s.authorRelation ? ', ' + s.authorRelation : '')));
+          if (s.audioUrl) {
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'metadata';
+            audio.src = s.audioUrl;
+            audio.setAttribute('aria-label', 'Voice recording by ' + s.authorName);
+            block.appendChild(audio);
+          }
+          if (s.photoUrl) block.appendChild(image(s.photoUrl, 'Photo shared by ' + s.authorName));
+          // The stand-in text for a recording without a transcript adds nothing next to the player
+          const isStandIn =
+            (s.audioUrl && s.cleanedStory.startsWith('Spoken memory from ')) ||
+            (s.photoUrl && s.cleanedStory.startsWith('Historical photo shared by '));
+          if (s.cleanedStory && !isStandIn) block.appendChild(el('p', 'serif', s.cleanedStory));
+          story.appendChild(block);
+        });
+
+        if (h.careInstructions && many) {
+          const care = el('p', 'itemcare');
+          care.append(el('b', '', 'Looking after it: '), h.careInstructions);
+          story.appendChild(care);
+        } else if (h.careInstructions) {
+          const care = el('section', 'care');
+          care.appendChild(el('h2', '', 'Looking after it'));
+          care.appendChild(el('p', '', h.careInstructions));
+          story.appendChild(care);
+        }
+      }
+
+      function buildThanks() {
+        const card = el('section', 'thanks');
+        const heading = el('h2', '', 'Say thank you to ' + gift.ownerDisplayName);
+        card.appendChild(heading);
+        if (gift.thankYouSent) {
+          heading.textContent = 'Your thank-you has been sent';
+          return card;
+        }
+        const input = document.createElement('textarea');
+        input.maxLength = 2000;
+        input.setAttribute('aria-label', 'Your thank-you message');
+        const send = el('button', 'send-btn', 'Send thank-you');
+        send.type = 'button';
+        const status = el('p', 'muted');
+        status.setAttribute('role', 'status');
+        card.append(input, send, status);
+
+        send.addEventListener('click', async () => {
+          status.classList.remove('error');
+          const text = input.value.trim();
+          if (!text) { status.textContent = 'Write a few words first.'; return; }
+          if (isPreview) { status.textContent = 'Sending is turned off in preview.'; return; }
+          send.disabled = true;
+          status.textContent = 'Sending…';
+          try {
+            const res = await fetch(api + '/thank-you', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text }),
+            });
+            if (!res.ok) throw new Error('failed');
+            heading.textContent = 'Your thank-you has been sent';
+            input.remove(); send.remove(); status.remove();
+          } catch {
+            send.disabled = false;
+            status.classList.add('error');
+            status.textContent = 'That did not send. Your message is still here, so please try again.';
+          }
+        });
+        return card;
+      }
+
+      let opened = false;
+      function open() {
+        if (opened) return;
+        opened = true;
+        if (!isPreview) fetch(api + '/opened', { method: 'POST' }).catch(() => {});
+        parcel.classList.add('opening');
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(() => {
+          buildStory();
+          wrapped.classList.add('hidden');
+          story.classList.remove('hidden');
+          story.classList.add('reveal');
+          window.scrollTo(0, 0);
+          story.focus({ preventScroll: true });
+        }, still ? 0 : 750);
+      }
+      openBtn.addEventListener('click', open);
+      parcel.addEventListener('click', open);
+    })();
+  </script>
+</body>
+</html>

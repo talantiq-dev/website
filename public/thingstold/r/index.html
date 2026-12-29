@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7iyBzyIy79V5wUOQatQaaYAoJYF+RAcA7fANUSL3mjE='; style-src 'sha256-wadpTji8I/Sce59rHlvjDFseBb/mJVHTgO/jvb8aJ94='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Things Told: share a story</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #FAF7F2;
+      color: #22201E;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 20px 44px;
+    }
+    main {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+    .photo {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid #EAE3D7;
+      display: none;
+    }
+    .greeting {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2F523E;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #22201E;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: #6C665F;
+    }
+    .record-btn {
+      width: 104px;
+      height: 104px;
+      border-radius: 999px;
+      border: none;
+      background: #C86446;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(200, 100, 70, 0.3);
+    }
+    .record-btn.recording {
+      background: #22201E;
+      box-shadow: 0 0 0 12px rgba(200, 100, 70, 0.22);
+    }
+    .timer {
+      font-size: 40px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+    .nudge-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2D8C8;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(34, 32, 30, 0.06);
+    }
+    .nudge-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2F523E;
+      letter-spacing: 0.04em;
+    }
+    .nudge-text {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 19px;
+      line-height: 1.38;
+      color: #22201E;
+      margin: 0;
+    }
+    .idea-btn {
+      align-self: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid #DFD5C5;
+      background: #EFE8DC;
+      color: #22201E;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 16px;
+      border: none;
+      background: #2F523E;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 16px;
+      border: 1px solid #EAE3D7;
+      background: #EFE8DC;
+      color: #22201E;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    audio { width: 100%; }
+    textarea { width: 100%; min-height: 190px; padding: 16px; border: 1px solid #CFC5B4; border-radius: 16px; background: #FFF; color: inherit; font: 19px/1.5 inherit; font-family: inherit; }
+    button:disabled { opacity: 0.55; }
+    .hidden { display: none !important; }
+    .status { font-size: 16px; color: #6C665F; }
+    .error { color: #B84A39; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <img id="photo" class="photo" alt="Heirloom photograph" />
+    <div id="greeting" class="greeting">Loading story prompt…</div>
+    <h1 id="question"></h1>
+    <p id="subtitle" class="subtitle"></p>
+
+    <div id="readySection" class="stack hidden">
+      <div><button id="recordBtn" class="record-btn" type="button">Record</button></div>
+      <div id="recordHint" class="subtitle">Tap to record. No account needed.</div>
+      <button id="writeBtn" class="secondary-btn" type="button">Write it instead</button>
+      <p id="aiNote" class="subtitle hidden">While you talk, your recording is sent to Google's AI, which suggests questions and writes your story down.</p>
+    </div>
+
+    <div id="recordingSection" class="stack hidden">
+      <div id="timer" class="timer">0:00</div>
+      <div><button id="stopBtn" class="record-btn recording" type="button">Stop</button></div>
+      <div class="subtitle">Recording your voice… Tap Stop when finished</div>
+
+      <div id="nudgeCard" class="nudge-card hidden">
+        <div class="nudge-label">You could mention</div>
+        <p id="nudgeText" class="nudge-text"></p>
+      </div>
+
+      <button id="ideaBtn" class="idea-btn" type="button">Need an idea?</button>
+    </div>
+
+    <div id="writeSection" class="stack hidden">
+      <textarea id="storyText" maxlength="8000" aria-label="Your memory" placeholder="What do you remember?"></textarea>
+      <button id="sendTextBtn" class="primary-btn" type="button">Send my memory</button>
+      <button id="backToRecordBtn" class="secondary-btn" type="button">Record it instead</button>
+    </div>
+
+    <div id="reviewSection" class="stack hidden">
+      <audio id="previewAudio" controls></audio>
+      <button id="sendBtn" class="primary-btn" type="button">Send Story</button>
+      <button id="rerecordBtn" class="secondary-btn" type="button">Re-record</button>
+    </div>
+
+    <div id="doneSection" class="stack hidden">
+      <h1 id="doneTitle">Thank you!</h1>
+      <p id="doneCopy" class="subtitle"></p>
+      <button id="anotherBtn" class="secondary-btn" type="button">Add another memory</button>
+    </div>
+
+    <div id="statusMsg" class="status"></div>
+  </main>
+
+  <script>
+    (async function () {
+      const app = document.getElementById('app');
+      const token = encodeURIComponent(new URLSearchParams(location.search).get('id') || '');
+      const photoEl = document.getElementById('photo');
+      const greetingEl = document.getElementById('greeting');
+      const questionEl = document.getElementById('question');
+      const subtitleEl = document.getElementById('subtitle');
+      const readySection = document.getElementById('readySection');
+      const recordingSection = document.getElementById('recordingSection');
+      const reviewSection = document.getElementById('reviewSection');
+      const doneSection = document.getElementById('doneSection');
+      const writeSection = document.getElementById('writeSection');
+      const storyText = document.getElementById('storyText');
+      const statusMsg = document.getElementById('statusMsg');
+      const timerEl = document.getElementById('timer');
+      const previewAudio = document.getElementById('previewAudio');
+      const nudgeCard = document.getElementById('nudgeCard');
+      const nudgeText = document.getElementById('nudgeText');
+      const ideaBtn = document.getElementById('ideaBtn');
+
+      let shareData = null;
+      let mediaRecorder = null;
+      let chunks = [];
+      let recordedBlob = null;
+      let seconds = 0;
+      let timerId = null;
+
+      // Silence / pause detection for calm live AI follow-ups
+      let audioCtx = null;
+      let silenceTimerId = null;
+      let lastSpokeAt = 0;
+      let lastAutoNudgeAt = 0;
+      let fetchingIdea = false;
+      let shownPrompts = [];
+
+      function showOnly(section) {
+        [readySection, recordingSection, writeSection, reviewSection, doneSection].forEach((el) => {
+          el.classList.toggle('hidden', el !== section);
+        });
+      }
+
+      function formatTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = String(s % 60).padStart(2, '0');
+        return m + ':' + sec;
+      }
+
+      function stopSilenceMonitor() {
+        clearInterval(silenceTimerId);
+        silenceTimerId = null;
+        if (audioCtx) {
+          audioCtx.close().catch(() => {});
+          audioCtx = null;
+        }
+      }
+
+      async function requestLiveIdea(manual) {
+        if (fetchingIdea) return;
+        fetchingIdea = true;
+        if (manual) {
+          ideaBtn.disabled = true;
+          ideaBtn.textContent = 'Thinking of an idea…';
+        }
+        try {
+          const form = new FormData();
+          form.append('previousPrompts', JSON.stringify(shownPrompts));
+          // Without AI on the server nobody would listen, so nothing is sent before "Send Story"
+          if (shareData.usesAi && chunks.length > 0 && mediaRecorder) {
+            const clip = new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const ext = (clip.type || '').includes('mp4') ? 'm4a' : 'webm';
+            form.append('audio', clip, 'so-far.' + ext);
+          }
+
+          const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token + '/live-prompt', {
+            method: 'POST',
+            body: form,
+          });
+          if (!res.ok) throw new Error('Idea request failed');
+          const data = await res.json();
+          if (data && data.prompt) {
+            shownPrompts.push(data.prompt);
+            nudgeText.textContent = '“' + data.prompt + '”';
+            nudgeCard.classList.remove('hidden');
+            lastAutoNudgeAt = Date.now();
+          }
+        } catch {
+          // Graceful fallback to pre-generated ideas
+          const fallbackPool = (shareData && shareData.suggestedPrompts) || [];
+          const next = fallbackPool.find((p) => !shownPrompts.includes(p)) || fallbackPool[0];
+          if (next) {
+            shownPrompts.push(next);
+            nudgeText.textContent = '“' + next + '”';
+            nudgeCard.classList.remove('hidden');
+          }
+        } finally {
+          fetchingIdea = false;
+          ideaBtn.disabled = false;
+          ideaBtn.textContent = 'Need another idea?';
+        }
+      }
+
+      function startSilenceMonitor(stream) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+          const source = audioCtx.createMediaStreamSource(stream);
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          source.connect(analyser);
+          const dataArray = new Uint8Array(analyser.fftSize);
+          lastSpokeAt = Date.now();
+          lastAutoNudgeAt = Date.now();
+
+          silenceTimerId = setInterval(() => {
+            analyser.getByteTimeDomainData(dataArray);
+            let sum = 0;
+            for (let i = 0; i < dataArray.length; i++) {
+              const v = (dataArray[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / dataArray.length);
+            const now = Date.now();
+            if (rms > 0.025) {
+              lastSpokeAt = now;
+            } else if (now - lastSpokeAt > 5000 && now - lastAutoNudgeAt > 12000 && seconds >= 5) {
+              void requestLiveIdea(false);
+            }
+          }, 500);
+        } catch {
+          // AudioContext optional; manual "Need an idea?" still works
+        }
+      }
+
+      try {
+        const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token);
+        if (!res.ok) throw new Error('This link is no longer active.');
+        shareData = await res.json();
+      } catch (err) {
+        greetingEl.textContent = 'Link Unavailable';
+        questionEl.textContent = 'This story link is no longer active.';
+        statusMsg.textContent = '';
+        return;
+      }
+
+      const recipient = shareData.recipientName || 'Friend';
+      const owner = shareData.ownerDisplayName || 'Family';
+      const title = (shareData.heirloom && shareData.heirloom.title) || 'this heirloom';
+      const cover = shareData.heirloom && shareData.heirloom.photos && shareData.heirloom.photos[0];
+
+      if (cover && cover.url) {
+        photoEl.src = cover.url;
+        photoEl.style.display = 'block';
+      }
+
+      const initialQuestion = shareData.promptQuestion
+        ? shareData.promptQuestion
+        : 'Tell us your memory of ' + title;
+      shownPrompts = [initialQuestion];
+
+      greetingEl.textContent = 'Hi ' + recipient;
+      questionEl.textContent = '“' + initialQuestion + '”';
+      subtitleEl.textContent = '— Asked by ' + owner;
+      document.getElementById('aiNote').classList.toggle('hidden', !shareData.usesAi);
+      showOnly(readySection);
+
+      function showThanks() {
+        document.getElementById('doneTitle').textContent = 'Thank you, ' + recipient + '!';
+        document.getElementById('doneCopy').textContent =
+          'Your memory of ' + title + ' is saved. You can close this page now.';
+        showOnly(doneSection);
+      }
+
+      document.getElementById('writeBtn').addEventListener('click', () => {
+        statusMsg.textContent = '';
+        showOnly(writeSection);
+        storyText.focus();
+      });
+      document.getElementById('backToRecordBtn').addEventListener('click', () => {
+        statusMsg.textContent = '';
+        showOnly(readySection);
+      });
+      document.getElementById('sendTextBtn').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const text = storyText.value.trim();
+        statusMsg.classList.toggle('error', !text);
+        statusMsg.textContent = text ? '' : 'Write a few words first.';
+        if (!text) return;
+        button.disabled = true;
+        storyText.disabled = true;
+        button.textContent = 'Saving your memory…';
+        try {
+          const form = new FormData();
+          form.append('text', text);
+          form.append('authorName', recipient);
+          const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token + '/contributions', { method: 'POST', body: form });
+          if (!res.ok) throw new Error('failed');
+          storyText.value = '';
+          showThanks();
+        } catch {
+          statusMsg.textContent = 'That did not save. Your words are still here, so please try again.';
+          statusMsg.classList.add('error');
+        } finally {
+          button.disabled = false;
+          storyText.disabled = false;
+          button.textContent = 'Send my memory';
+        }
+      });
+
+      ideaBtn.addEventListener('click', () => {
+        void requestLiveIdea(true);
+      });
+
+      document.getElementById('recordBtn').addEventListener('click', async () => {
+        statusMsg.textContent = '';
+        statusMsg.classList.remove('error');
+        nudgeCard.classList.add('hidden');
+        ideaBtn.textContent = 'Need an idea?';
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          // Prefer AAC: iPhones cannot play WebM recordings in the app
+          const mime = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm', 'audio/mp4']
+            .find((type) => MediaRecorder.isTypeSupported(type)) || '';
+          mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            stopSilenceMonitor();
+            stream.getTracks().forEach((t) => t.stop());
+            recordedBlob = new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            // A blocked or muted microphone gives an empty file
+            if (recordedBlob.size < 500) {
+              recordedBlob = null;
+              timerEl.style.display = 'none';
+              statusMsg.textContent = 'We could not hear anything. Please check your microphone and try again.';
+              statusMsg.classList.add('error');
+              showOnly(readySection);
+              return;
+            }
+            previewAudio.src = URL.createObjectURL(recordedBlob);
+            showOnly(reviewSection);
+          };
+          // Collect chunks every 3 seconds so live follow-up prompts always have recent audio
+          mediaRecorder.start(3000);
+          seconds = 0;
+          timerEl.style.display = 'block';
+          timerEl.textContent = '0:00';
+          timerId = setInterval(() => {
+            seconds++;
+            timerEl.textContent = formatTime(seconds);
+          }, 1000);
+          startSilenceMonitor(stream);
+          showOnly(recordingSection);
+        } catch (err) {
+          statusMsg.textContent = 'The microphone is blocked. You can allow it in your browser settings, or tap “Write it instead”.';
+          statusMsg.classList.add('error');
+        }
+      });
+
+      document.getElementById('stopBtn').addEventListener('click', () => {
+        clearInterval(timerId);
+        stopSilenceMonitor();
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      });
+
+      document.getElementById('rerecordBtn').addEventListener('click', () => {
+        recordedBlob = null;
+        showOnly(readySection);
+      });
+
+      document.getElementById('anotherBtn').addEventListener('click', () => {
+        recordedBlob = null;
+        showOnly(readySection);
+      });
+
+      document.getElementById('sendBtn').addEventListener('click', async () => {
+        if (!recordedBlob) return;
+        const sendBtn = document.getElementById('sendBtn');
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Saving your story…';
+        statusMsg.textContent = '';
+
+        try {
+          const form = new FormData();
+          const ext = (recordedBlob.type || '').includes('mp4') ? 'm4a' : 'webm';
+          form.append('audio', recordedBlob, 'voice-memory.' + ext);
+          form.append('authorName', recipient);
+          form.append('durationSec', String(Math.max(seconds, 1)));
+
+          const res = await fetch('https://things-told-909078312097.us-central1.run.app/api/public/shares/' + token + '/contributions', {
+            method: 'POST',
+            body: form,
+          });
+          if (!res.ok) throw new Error('Could not save recording');
+
+          showThanks();
+        } catch (err) {
+          statusMsg.textContent = 'That did not save. Your recording is still here, so please try again.';
+          statusMsg.classList.add('error');
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Send Story';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
