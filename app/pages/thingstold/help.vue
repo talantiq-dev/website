@@ -31,10 +31,16 @@ useHead({ title: 'Help · Things Told by Talentiq' })
     <h2>I paid, but the gift is still waiting</h2>
     <p>Check that you are online, then open the gift again. For a lifetime purchase, tap "Restore my purchase". If that does not help, write to us.</p>
 
+    <h2>Can a recording be written down for me?</h2>
+    <p>Yes, if you allow Google's AI to listen to it. The app asks you once, and you can change it under "Print &amp; save". For an older recording, open the heirloom and tap "Write it down".</p>
+
+    <h2>The text of a recording is wrong</h2>
+    <p>Open the heirloom, find the story and tap "Edit". The recording itself does not change.</p>
+
     <h2>How do I save everything?</h2>
     <p>Open "Print &amp; save" and choose "Backup of everything". You get one file with all photos, recordings and stories. It opens without the app.</p>
 
     <h2>How do I delete everything?</h2>
-    <p>Sign in under "Print &amp; save", tap "Manage account", then "Delete account". If you no longer have the app, write to us and say which address or phone number your account uses. More is in our <NuxtLink to="/thingstold/privacy">privacy policy</NuxtLink>.</p>
+    <p>Open "Print &amp; save" and tap "Delete everything". If you are signed in, tap "Manage account", then "Delete account". If you no longer have the app, write to us and say which email address your account uses. More is in our <NuxtLink to="/thingstold/privacy">privacy policy</NuxtLink>.</p>
   </ProsePage>
 </template>

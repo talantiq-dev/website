@@ -16,6 +16,9 @@ useHead({ title: 'Terms · Things Told by Talentiq' })
     <h2>Other people's voices and pictures</h2>
     <p>Please save and share only what you are allowed to. Ask people before you record them. If you answer through a link, you agree that the person who sent it may keep your story and pass it on in the family.</p>
 
+    <h2>Texts written by AI</h2>
+    <p>If you allow it, AI writes recordings down. It can mishear names, dates and whole sentences. Please check the text before you give it on. The recording itself always stays as it was.</p>
+
     <h2>What is not allowed</h2>
     <ul>
       <li>Content that breaks the law, threatens or humiliates others, or violates their rights</li>

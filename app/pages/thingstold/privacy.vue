@@ -20,9 +20,13 @@ useHead({ title: 'Privacy · Things Told by Talentiq' })
     <p>We store what you put in your vault: photos, voice recordings, written stories, and details of an heirloom such as its age, its origin, where it is kept, who owned it and who should have it one day. This can include the names of other people. We also store the gifts and links you make, with the names and the message on them.</p>
     <p>When you share an heirloom, others never see where it is kept or who you have meant it for.</p>
 
+    <h2>Writing recordings down</h2>
+    <p>If you allow it, Google's AI (Gemini on Google Cloud) listens to recordings and writes them down, and suggests questions to ask. For this it receives the recording, the name of the person speaking and what you noted about the heirloom. It works in the United States, on our behalf, and Google does not use any of it to train its AI.</p>
+    <p>The app asks you first. You can change your answer at any time under "Print &amp; save". It also covers recordings that arrive through links you send while it is switched on. The pages for relatives say so before they record, and they can write their story instead.</p>
+
     <h2>Your vault and your account</h2>
     <p>You can use the app without an account. Your vault then belongs to a random number stored on your phone. On an Android phone it is a number that Android gives the app.</p>
-    <p>If you sign in, we also keep your email address or phone number, and your name if Apple, Google or Facebook passes it on. Our provider Clerk runs the sign-in. There are no passwords.</p>
+    <p>If you sign in, we also keep your email address, and your name if Apple or Google passes it on. Our provider Clerk runs the sign-in. There are no passwords.</p>
 
     <h2>When a relative adds a story</h2>
     <p>If someone sent you a link, what you add there (your name, how you are related, your words, your voice, your photo) goes into the vault of the person who sent it. They can keep it, pass it on in a gift, or delete it. Ask them if you want something removed, or write to us.</p>
@@ -42,7 +46,7 @@ useHead({ title: 'Privacy · Things Told by Talentiq' })
     <h2>Who works for us</h2>
     <p>These companies process data for us, each only for its part:</p>
     <ul>
-      <li><a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank" rel="noopener">Google Cloud</a>: our server, database and files, in the United States</li>
+      <li><a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank" rel="noopener">Google Cloud</a>: our server, database, files and the AI that writes recordings down, in the United States</li>
       <li><a href="https://clerk.com/legal/privacy" target="_blank" rel="noopener">Clerk</a>: sign-in</li>
       <li><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a>: purchases</li>
       <li><a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo</a>: alerts</li>
@@ -57,12 +61,13 @@ useHead({ title: 'Privacy · Things Told by Talentiq' })
     <ul>
       <li>We keep your vault until you delete it. Deleting the app from your phone does not delete the vault.</li>
       <li>You can delete single stories, photos and heirlooms in the app.</li>
-      <li>To delete everything, sign in under "Print &amp; save", then choose "Manage account" and "Delete account". Without an account, delete each heirloom, or sign in first: your vault moves into the account and is deleted with it.</li>
+      <li>To delete everything, open "Print &amp; save" and tap "Delete everything". If you are signed in, tap "Manage account", then "Delete account".</li>
+      <li>After "Delete everything" without an account, one random number stays with us, so that you do not lose what you paid for.</li>
       <li>Deleted data stays in our backups for up to 30 days. Then it is gone for good.</li>
     </ul>
 
     <h2>Why we may do this</h2>
-    <p>We process your data to provide what you asked for, which is our contract with you (Art. 6(1)(b) GDPR). We keep technical records and protect the service because we have a legitimate interest in running it safely (Art. 6(1)(f) GDPR). Alerts are sent only with your consent, which you can withdraw on your phone at any time (Art. 6(1)(a) GDPR).</p>
+    <p>We process your data to provide what you asked for, which is our contract with you (Art. 6(1)(b) GDPR). We keep technical records and protect the service because we have a legitimate interest in running it safely (Art. 6(1)(f) GDPR). Alerts, and writing recordings down with AI, need your consent, which you can withdraw in the app at any time (Art. 6(1)(a) GDPR).</p>
 
     <h2>Your rights</h2>
     <p>You can ask us what we store about you, and have it corrected, deleted, handed over or no longer used. A copy of your vault is always available in the app under "Backup of everything". You can also complain to the data protection authority where you live.</p>
