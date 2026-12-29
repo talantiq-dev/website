@@ -14,12 +14,14 @@ export default defineNuxtConfig({
       // Overridable at build time with NUXT_PUBLIC_API_BASE / NUXT_PUBLIC_TURNSTILE_SITE_KEY
       apiBase: 'https://eatplan-backend-607107386172.us-central1.run.app',
       turnstileSiteKey: '',
+      // Shown on the Things Told help, privacy and terms pages
+      supportEmail: '',
     },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sapid', '/sapid/recipe-extractor', '/blog', '/blog/de', '/privacy', '/terms', '/delete', '/contact', '/services', '/s', '/j', '/sitemap.xml', '/recipes/garlic-butter-seafood-pasta']
+      routes: ['/', '/sapid', '/sapid/recipe-extractor', '/blog', '/blog/de', '/privacy', '/terms', '/delete', '/contact', '/services', '/s', '/j', '/sitemap.xml', '/recipes/garlic-butter-seafood-pasta', '/thingstold/privacy', '/thingstold/terms', '/thingstold/help']
     }
   },
   app: {
