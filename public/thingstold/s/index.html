@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8NJRl8bO1iS8KWUZ3JlI5nyJFDseWKQIpMPc38wwb+0='; style-src 'sha256-xNMxk0xRo1jfLphJWjcOiDcJcu3TPKb+1RbQGYcXICI='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/vjie3LG2vCt1wYgLNWkcXWphOL3Eh+l2w+fvxmq3LE='; style-src 'sha256-xNMxk0xRo1jfLphJWjcOiDcJcu3TPKb+1RbQGYcXICI='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <meta name="referrer" content="no-referrer" />
@@ -102,6 +102,7 @@
         <label class="btn btn-secondary" for="photoInput">Add an old photo</label>
         <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
       </div>
+      <p id="aiNote" class="muted hidden">Google's AI writes your recording down. If you do not want that, write your memory instead.</p>
       <div id="attachInfo" class="muted"></div>
       <audio id="recPreview" controls class="hidden"></audio>
       <button id="submitBtn" type="button" class="btn btn-primary">Save my memory</button>
@@ -324,6 +325,7 @@
           renderHeirloom(payload.heirloom);
         }
 
+        document.getElementById('aiNote').classList.toggle('hidden', !payload.usesAi);
         contributeCard.classList.toggle('hidden', !payload.allowContributions || !activeHeirloom);
         if (activeHeirloom) {
           document.getElementById('formTitle').textContent = 'Your memory of “' + activeHeirloom.title + '”';
