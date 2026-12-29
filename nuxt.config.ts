@@ -15,7 +15,7 @@ export default defineNuxtConfig({
       apiBase: 'https://eatplan-backend-607107386172.us-central1.run.app',
       turnstileSiteKey: '',
       // Shown on the Things Told help, privacy and terms pages
-      supportEmail: '',
+      supportEmail: 'info@talantiq.com',
     },
   },
   nitro: {
