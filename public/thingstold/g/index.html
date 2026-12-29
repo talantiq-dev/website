@@ -2,32 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GgHTFfX10HN5Y1KiJ7Fm6FFUNIPm3v03spi54kcoACo='; style-src 'sha256-34MQOeoz7ncoWbHDW4sOH6PXEfIVhMPzj3cxvCYeGZI='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rz3F+frwLJpXJMnXjAJkiHcsJYm4sJsngE6SiumtvP8='; style-src 'sha256-+2O7jZoxuCXMkUSbAgMl8BrkCfR9ZQKfoJfPqZmLr94='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FAF7F2" />
   <meta property="og:title" content="A gift is waiting for you" />
   <meta property="og:description" content="Something from the family, and the story behind it." />
   <meta name="referrer" content="no-referrer" />
   <title>A gift for you</title>
   <style>
     * { box-sizing: border-box; }
+    /* What a theme can change. The colors here are the classic look. */
     body {
-      margin: 0; min-height: 100vh; background: #FAF7F2; color: #22201E;
+      --page: #FAF7F2; --ink: #22201E; --soft: #6C665F; --line: #EAE3D7; --card: #FFF; --field: #FAF7F2;
+      --field-line: #CFC5B4; --main: #2F523E; --on-main: #FFF; --name: #A14A30; --ring: #C86446; --bad: #B84A39; --quiet: #EFE8DC;
+      --display: "Playfair Display", Georgia, "Iowan Old Style", serif; --words: var(--display); --hand: inherit;
+    }
+    /* Pages of an old photo album: dark card, white corners, captions in white pencil */
+    body[data-theme="album"] {
+      --page: #2A2521; --ink: #F1E8D6; --soft: #C3B69F; --line: #4A4139; --card: #352E28; --field: #26211D;
+      --field-line: #6E6254; --main: #EADCBD; --on-main: #2A2521; --name: #E0AE8E; --ring: #E0AE8E; --bad: #F0A292; --quiet: #3A332C;
+      --display: Baskerville, "Libre Baskerville", "Hoefler Text", Georgia, serif;
+      --hand: "Snell Roundhand", "Savoye LET", "Segoe Script", "Dancing Script", cursive; color-scheme: dark;
+    }
+    /* A letter from far away: striped edge, blue ink, typewriter */
+    body[data-theme="airmail"] {
+      --page: #E3EAED; --ink: #1F2F4D; --soft: #4F5F7A; --line: #BCC9D1; --card: #FBF9F2; --field: #FFF;
+      --field-line: #93A3B3; --main: #2F4C86; --on-main: #FFF; --name: #A33630; --ring: #B5403A; --bad: #A33630; --quiet: #F7F4EA;
+      --display: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
+    }
+    /* A jeweler's box: blush satin, burgundy and gold */
+    body[data-theme="jewel"] {
+      --page: #F5E8E4; --ink: #3A1521; --soft: #7C5560; --line: #E2C6BF; --card: #FCF5F2; --field: #FFF;
+      --field-line: #C9A49E; --main: #6B1D33; --on-main: #FFF6EC; --name: #8A5A16; --ring: #A87B2E; --bad: #A32A2A; --quiet: #FCF5F2;
+      --display: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, serif;
+      --words: "Hoefler Text", "Iowan Old Style", Georgia, serif;
+    }
+    body {
+      margin: 0; min-height: 100vh; background: var(--page); color: var(--ink); transition: background-color .5s ease;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
       font-size: 18px; line-height: 1.55; overflow-wrap: anywhere;
     }
     main { max-width: 560px; margin: 0 auto; padding: 32px 20px 64px; }
-    h1, h2, .serif { font-family: "Playfair Display", Georgia, "Iowan Old Style", serif; }
+    h1, h2 { font-family: var(--display); }
+    .serif { font-family: var(--words); }
     h1, h2, p { margin: 0; }
     button { font: inherit; cursor: pointer; }
-    button:focus-visible, textarea:focus-visible { outline: 3px solid #C86446; outline-offset: 3px; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
     .hidden { display: none !important; }
-    .muted { color: #6C665F; }
-    .preview { background: #EFE8DC; border-radius: 12px; padding: 10px 14px; font-size: 15px; text-align: center; margin-bottom: 20px; }
+    .muted { color: var(--soft); }
+    .preview { background: var(--quiet); border-radius: 12px; padding: 10px 14px; font-size: 15px; text-align: center; margin-bottom: 20px; }
 
     #wrapped { min-height: calc(100vh - 96px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
     #wrapped h1 { font-size: 36px; line-height: 1.2; }
-    .occasion { font-size: 20px; font-style: italic; color: #6C665F; margin-top: 6px; }
+    .occasion { font-size: 20px; font-style: italic; color: var(--soft); margin-top: 6px; }
     .parcel { position: relative; width: 220px; height: 190px; border: 0; padding: 0; background: transparent; }
     .box { position: absolute; left: 10px; right: 10px; top: 52px; bottom: 0; background: #2F523E; border-radius: 6px; overflow: hidden; }
     .lid { position: absolute; left: 0; right: 0; top: 26px; height: 40px; background: #3A644C; border-radius: 6px; transition: transform .7s ease, opacity .7s ease; }
@@ -37,40 +65,91 @@
     .bow i:first-child { left: 0; border-radius: 60% 40% 10% 60%; }
     .bow i:last-child { right: 0; border-radius: 40% 60% 60% 10%; }
     .opening .lid { transform: translateY(-70px) rotate(-7deg); opacity: 0; }
-    .open-btn, .send-btn { min-height: 58px; padding: 14px 34px; border: 0; border-radius: 16px; background: #2F523E; color: #FFF; font-weight: 600; font-size: 19px; }
+    .art { width: 240px; height: 210px; }
+    .art svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .art g { transition: transform .7s ease, opacity .7s ease; }
+    .opening #lid-album { transform: translateY(-50px); opacity: 0; }
+    .opening #seal-airmail { opacity: 0; }
+    #lid-airmail { transform-origin: 120px 50px; }
+    .opening #lid-airmail { transform: scaleY(-1); }
+    .opening #lid-jewel { transform: translateY(-46px) rotate(-6deg); }
+    .open-btn, .send-btn { min-height: 58px; padding: 14px 34px; border: 0; border-radius: 16px; background: var(--main); color: var(--on-main); font-weight: 600; font-size: 19px; }
 
     #story:focus { outline: none; }
     #story { display: flex; flex-direction: column; gap: 32px; }
     .note { text-align: center; padding: 20px 8px 4px; }
     .note .message { font-size: 25px; line-height: 1.45; white-space: pre-wrap; }
-    .note .from { margin-top: 16px; font-size: 18px; color: #6C665F; }
+    .note .from { margin-top: 16px; font-size: 18px; color: var(--soft); }
     .collection { text-align: center; }
     .collection h2 { font-size: 32px; line-height: 1.2; }
     .collection img { width: 100%; border-radius: 18px; display: block; margin-bottom: 18px; }
     .collection ul { list-style: none; margin: 14px 0 0; padding: 0; }
-    .collection a { display: inline-block; padding: 11px 6px; color: #2F523E; font-weight: 600; }
-    .object ~ .object { border-top: 3px double #CFC5B4; padding-top: 40px; margin-top: 12px; }
-    .itemcare { color: #6C665F; border-top: 1px solid #EAE3D7; padding-top: 18px; }
-    .itemcare b { color: #22201E; }
+    .collection a { display: inline-block; padding: 11px 6px; color: var(--main); font-weight: 600; }
+    .object ~ .object { border-top: 3px double var(--field-line); padding-top: 40px; margin-top: 12px; }
+    .itemcare { color: var(--soft); border-top: 1px solid var(--line); padding-top: 18px; }
+    .itemcare b { color: var(--ink); }
     .object h2 { font-size: 34px; line-height: 1.2; }
-    .object img { width: 100%; border-radius: 18px; display: block; margin-bottom: 18px; }
-    .facts { margin-top: 6px; color: #6C665F; }
-    .voice { border-top: 1px solid #EAE3D7; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-    .voice h3 { margin: 0; font-size: 18px; color: #A14A30; }
+    figure { margin: 0 0 20px; }
+    .object img { width: 100%; border-radius: 18px; display: block; }
+    figcaption { margin-top: 8px; color: var(--soft); font-size: 17px; }
+    .facts { margin-top: 6px; color: var(--soft); }
+    .voice { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .voice h3 { margin: 0; font-size: 18px; color: var(--name); }
     .voice audio { width: 100%; }
     .voice img { width: 100%; border-radius: 14px; }
     .voice p { font-size: 20px; line-height: 1.6; white-space: pre-wrap; }
-    .care, .thanks { background: #FFF; border: 1px solid #EAE3D7; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .care, .thanks { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     .care h2, .thanks h2 { font-size: 23px; }
-    textarea { width: 100%; min-height: 110px; padding: 14px; border: 1px solid #CFC5B4; border-radius: 12px; font: inherit; background: #FAF7F2; color: inherit; }
-    .error { color: #B84A39; font-weight: 600; }
+    textarea { width: 100%; min-height: 110px; padding: 14px; border: 1px solid var(--field-line); border-radius: 12px; font: inherit; background: var(--field); color: inherit; }
+    .error { color: var(--bad); font-weight: 600; }
+
+    [data-theme="album"] .object figure, [data-theme="album"] .voice .photo { position: relative; width: fit-content; max-width: 94%; margin: 6px auto 30px; }
+    [data-theme="album"] .object figure:nth-of-type(odd) .photo { transform: rotate(-1.3deg); }
+    [data-theme="album"] .object figure:nth-of-type(even) .photo { transform: rotate(1.1deg); }
+    [data-theme="album"] .photo { position: relative; display: block; background: #F6EFDF; padding: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+    [data-theme="album"] .photo img { border-radius: 0; margin: 0; }
+    /* The four paper corners that hold a photo */
+    [data-theme="album"] .photo::before, [data-theme="album"] .photo::after { content: ""; position: absolute; left: -5px; right: -5px; height: 34px; pointer-events: none;
+      background: linear-gradient(135deg, #171310 50%, transparent 50.5%) left / 34px 34px no-repeat, linear-gradient(225deg, #171310 50%, transparent 50.5%) right / 34px 34px no-repeat; }
+    [data-theme="album"] .photo::before { top: -5px; }
+    [data-theme="album"] .photo::after { bottom: -5px; transform: scaleY(-1); }
+    [data-theme="album"] figcaption { font-family: var(--hand); font-size: 27px; line-height: 1.25; color: var(--ink); text-align: center; margin-top: 18px; }
+    [data-theme="album"] .object h2 { text-align: center; }
+    [data-theme="album"] .facts { text-align: center; }
+    [data-theme="album"] .care, [data-theme="album"] .thanks, [data-theme="album"] textarea { border-radius: 4px; }
+    [data-theme="album"] .open-btn, [data-theme="album"] .send-btn { border-radius: 4px; }
+
+    [data-theme="airmail"] .note { background: var(--card); text-align: left; padding: 40px 24px 28px; position: relative; box-shadow: 0 2px 8px rgba(31,47,77,.16); }
+    [data-theme="airmail"] .note::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px;
+      background: repeating-linear-gradient(115deg, #B5403A 0 16px, #FBF9F2 16px 30px, #2F4C86 30px 46px, #FBF9F2 46px 60px); }
+    [data-theme="airmail"] .note .message { font-size: 20px; line-height: 1.65; }
+    [data-theme="airmail"] #wrapped h1 { font-size: 32px; }
+    [data-theme="airmail"] .object h2 { font-size: 29px; }
+    [data-theme="airmail"] .occasion { font-style: normal; }
+    [data-theme="airmail"] .photo { display: block; background: #FFF; padding: 10px; box-shadow: 0 2px 8px rgba(31,47,77,.2); }
+    [data-theme="airmail"] .photo img, [data-theme="airmail"] .collection img { border-radius: 0; margin: 0; }
+    [data-theme="airmail"] .collection img { margin-bottom: 18px; }
+    [data-theme="airmail"] .voice p { font-size: 18px; line-height: 1.7; }
+    [data-theme="airmail"] .care, [data-theme="airmail"] .thanks, [data-theme="airmail"] textarea,
+    [data-theme="airmail"] .open-btn, [data-theme="airmail"] .send-btn { border-radius: 2px; }
+
+    [data-theme="jewel"] .object figure, [data-theme="jewel"] .voice .photo { margin-left: 10px; margin-right: 10px; }
+    [data-theme="jewel"] .photo { display: block; border: 1px solid #B98A3A; padding: 8px; border-radius: 26px; }
+    [data-theme="jewel"] .photo img { border-radius: 18px; }
+    [data-theme="jewel"] .object figure:first-of-type .photo { border-radius: 42%; }
+    [data-theme="jewel"] .object figure:first-of-type img { border-radius: 41.5%; }
+    [data-theme="jewel"] .object, [data-theme="jewel"] .voice h3 { text-align: center; }
+    [data-theme="jewel"] .object h2 { font-size: 38px; }
+    [data-theme="jewel"] .voice, [data-theme="jewel"] .itemcare { border-top-color: #CFA25A; }
+    [data-theme="jewel"] .open-btn, [data-theme="jewel"] .send-btn { border-radius: 999px; }
+
     @media (prefers-reduced-motion: no-preference) {
       #story.reveal > * { animation: rise .8s ease both; }
       #story.reveal > *:nth-child(2) { animation-delay: .5s; }
       #story.reveal > *:nth-child(n+3) { animation-delay: .9s; }
       @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     }
-    @media (prefers-reduced-motion: reduce) { .lid { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .lid, .art g, body { transition: none; } }
   </style>
 </head>
 <body>
@@ -87,6 +166,9 @@
         <span class="lid"><span class="band"></span></span>
         <span class="bow"><i></i><i></i></span>
       </button>
+      <template id="art-album"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210"><path d="M16 58 L224 54 L227 200 L13 203 Z" fill="#B48C5A"/><path d="M16 58 L224 54 L225 92 L15 95 Z" fill="#C39C69"/><path d="M13 203 L62 130 L15 95 M227 200 L180 128 L225 92 M62 130 L180 128" stroke="#8F6A3E" stroke-width="1.6" fill="none" opacity="0.7"/><path d="M40 57 L52 201 M150 56 L160 200 M200 60 L190 120" stroke="#D2AF7E" stroke-width="1.2" fill="none" opacity="0.6"/><g id="lid-album"><path d="M118 55 L120 202 M14 130 L226 127" stroke="#6E5233" stroke-width="6.5" fill="none"/><path d="M118 55 L120 202 M14 130 L226 127" stroke="#E6D4AE" stroke-width="4" stroke-dasharray="5 2.5" fill="none"/><path d="M119 128 C84 78 44 88 60 110 C72 126 102 128 119 128 C154 78 196 86 180 108 C168 124 138 128 119 128 C108 146 92 158 78 160 M119 128 C130 148 146 160 162 158" stroke="#6E5233" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M119 128 C84 78 44 88 60 110 C72 126 102 128 119 128 C154 78 196 86 180 108 C168 124 138 128 119 128 C108 146 92 158 78 160 M119 128 C130 148 146 160 162 158" stroke="#E6D4AE" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-dasharray="5 2.5"/><path d="M119 103 C130 101 142 108 143 118 C149 128 144 142 134 147 C126 155 112 154 105 147 C94 142 91 129 96 119 C98 108 108 102 119 103 Z" fill="#7E2A26"/><circle cx="119.500" cy="128" r="16.500" fill="none" stroke="#A44A40" stroke-width="2.4"/><path d="M119.500 137 C108 129 111 119 119.500 124 C128 119 131 129 119.500 137 Z" fill="#A44A40"/></g></svg></template>
+      <template id="art-airmail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210"><path d="M10 50 H230 V200 H10 Z" fill="#F7F4EA"/><path d="M15 50 L26 50 L21 58 L10 58 Z" fill="#B5403A"/><path d="M15 192 L26 192 L21 200 L10 200 Z" fill="#B5403A"/><path d="M37 50 L48 50 L43 58 L32 58 Z" fill="#2F4C86"/><path d="M37 192 L48 192 L43 200 L32 200 Z" fill="#2F4C86"/><path d="M59 50 L70 50 L65 58 L54 58 Z" fill="#B5403A"/><path d="M59 192 L70 192 L65 200 L54 200 Z" fill="#B5403A"/><path d="M81 50 L92 50 L87 58 L76 58 Z" fill="#2F4C86"/><path d="M81 192 L92 192 L87 200 L76 200 Z" fill="#2F4C86"/><path d="M103 50 L114 50 L109 58 L98 58 Z" fill="#B5403A"/><path d="M103 192 L114 192 L109 200 L98 200 Z" fill="#B5403A"/><path d="M125 50 L136 50 L131 58 L120 58 Z" fill="#2F4C86"/><path d="M125 192 L136 192 L131 200 L120 200 Z" fill="#2F4C86"/><path d="M147 50 L158 50 L153 58 L142 58 Z" fill="#B5403A"/><path d="M147 192 L158 192 L153 200 L142 200 Z" fill="#B5403A"/><path d="M169 50 L180 50 L175 58 L164 58 Z" fill="#2F4C86"/><path d="M169 192 L180 192 L175 200 L164 200 Z" fill="#2F4C86"/><path d="M191 50 L202 50 L197 58 L186 58 Z" fill="#B5403A"/><path d="M191 192 L202 192 L197 200 L186 200 Z" fill="#B5403A"/><path d="M213 50 L224 50 L219 58 L208 58 Z" fill="#2F4C86"/><path d="M213 192 L224 192 L219 200 L208 200 Z" fill="#2F4C86"/><path d="M10 65 L18 60 L18 71 L10 76 Z" fill="#B5403A"/><path d="M222 65 L230 60 L230 71 L222 76 Z" fill="#B5403A"/><path d="M10 87 L18 82 L18 93 L10 98 Z" fill="#2F4C86"/><path d="M222 87 L230 82 L230 93 L222 98 Z" fill="#2F4C86"/><path d="M10 109 L18 104 L18 115 L10 120 Z" fill="#B5403A"/><path d="M222 109 L230 104 L230 115 L222 120 Z" fill="#B5403A"/><path d="M10 131 L18 126 L18 137 L10 142 Z" fill="#2F4C86"/><path d="M222 131 L230 126 L230 137 L222 142 Z" fill="#2F4C86"/><path d="M10 153 L18 148 L18 159 L10 164 Z" fill="#B5403A"/><path d="M222 153 L230 148 L230 159 L222 164 Z" fill="#B5403A"/><path d="M10 175 L18 170 L18 181 L10 186 Z" fill="#2F4C86"/><path d="M222 175 L230 170 L230 181 L222 186 Z" fill="#2F4C86"/><path d="M18 192 L104 122 M222 192 L136 122" stroke="#D3CBB6" stroke-width="1.6" fill="none"/><g id="lid-airmail"><path d="M10 50 H230 L128 136 Q120 142 112 136 Z" fill="#ECE6D5" stroke="#D3CBB6" stroke-width="1.6"/></g><g id="seal-airmail"><circle cx="120" cy="134" r="23" fill="#2F4C86"/><circle cx="120" cy="134" r="18.500" fill="none" stroke="#F7F4EA" stroke-width="1.4"/><path d="M107 136 L133 124 L126 146 L120 139 Z M120 139 L119 147 L123 142 Z" fill="#F7F4EA"/></g></svg></template>
+      <template id="art-jewel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210"><path d="M24 118 H216 V182 Q216 198 200 198 H40 Q24 198 24 182 Z" fill="#6B1D33"/><path d="M24 118 H216 V130 H24 Z" fill="#511425"/><path d="M36 184 H204" stroke="#D2A85E" stroke-width="1.600" fill="none"/><path d="M36 198 L32 206 H52 L56 198 Z M204 198 L208 206 H188 L184 198 Z" fill="#C2964B"/><g id="lid-jewel"><path d="M20 120 V104 Q22 52 84 48 H156 Q218 52 220 104 V120 Z" fill="#7D2540"/><path d="M34 98 Q40 64 86 60 H154 Q200 64 206 98" stroke="#D2A85E" stroke-width="1.600" fill="none"/><path d="M20 112 H220 V120 H20 Z" fill="#C2964B"/><path d="M58 66 Q84 54 116 54" stroke="#B4607A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M107 106 H133 V130 Q120 142 107 130 Z" fill="#DDB56A"/><circle cx="120" cy="121" r="4.500" fill="#6B1D33"/></g></svg></template>
       <p id="fromLine" class="muted"></p>
       <p id="lockedNote" class="hidden"></p>
       <button id="openBtn" class="open-btn hidden" type="button">Open your gift</button>
@@ -112,6 +194,23 @@
         if (text) node.textContent = text;
         return node;
       }
+      function photo(p, alt) {
+        const figure = document.createElement('figure');
+        const frame = el('span', 'photo');
+        frame.appendChild(image(p.url, p.caption || alt));
+        figure.appendChild(frame);
+        if (p.caption) figure.appendChild(el('figcaption', '', p.caption));
+        return figure;
+      }
+      function applyTheme(theme) {
+        const art = document.getElementById('art-' + theme);
+        if (!art) return;
+        document.body.dataset.theme = theme;
+        parcel.classList.add('art');
+        parcel.replaceChildren(art.content.cloneNode(true));
+        const page = getComputedStyle(document.body).getPropertyValue('--page').trim();
+        document.querySelector('meta[name="theme-color"]').content = page;
+      }
       function image(src, alt) {
         const img = document.createElement('img');
         img.src = src;
@@ -130,6 +229,7 @@
         if (!res.ok) throw new Error('failed');
         gift = await res.json();
         if (gift.kind !== 'gift') throw new Error('not a gift');
+        applyTheme(gift.theme);
       } catch {
         forName.textContent = 'Your gift could not be loaded';
         document.getElementById('fromLine').textContent = 'Check your connection, then reload this page.';
@@ -210,7 +310,7 @@
       function buildHeirloom(h, index, many) {
         const object = el('section', 'object');
         object.id = 'item-' + index;
-        h.photos.forEach((p) => object.appendChild(image(p.url, p.caption || h.title)));
+        h.photos.forEach((p) => object.appendChild(photo(p, h.title)));
         object.appendChild(el('h2', '', h.title));
         const facts = [h.originalOwner ? 'Once belonged to ' + h.originalOwner : '', h.era, h.origin].filter(Boolean);
         if (facts.length) object.appendChild(el('p', 'facts', facts.join(' · ')));
@@ -228,7 +328,11 @@
             audio.setAttribute('aria-label', 'Voice recording by ' + s.authorName);
             block.appendChild(audio);
           }
-          if (s.photoUrl) block.appendChild(image(s.photoUrl, 'Photo shared by ' + s.authorName));
+          if (s.photoUrl) {
+            const frame = el('span', 'photo');
+            frame.appendChild(image(s.photoUrl, 'Photo shared by ' + s.authorName));
+            block.appendChild(frame);
+          }
           // The stand-in text for a recording without a transcript adds nothing next to the player
           const isStandIn =
             (s.audioUrl && s.cleanedStory.startsWith('Spoken memory from ')) ||
