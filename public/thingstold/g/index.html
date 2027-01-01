@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rz3F+frwLJpXJMnXjAJkiHcsJYm4sJsngE6SiumtvP8='; style-src 'sha256-+2O7jZoxuCXMkUSbAgMl8BrkCfR9ZQKfoJfPqZmLr94='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2GHAPs+XRnMqY9T1acV+qdatXdIWLnsDi6HDxoqnYhE='; style-src 'sha256-/GRf+lYn/O5YG+Oec9pSzpPD1FSO+Cx00axMBJrr4WM='; img-src https://things-told-909078312097.us-central1.run.app data: blob:; media-src https://things-told-909078312097.us-central1.run.app blob:; connect-src https://things-told-909078312097.us-central1.run.app; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#FAF7F2" />
@@ -73,7 +73,10 @@
     #lid-airmail { transform-origin: 120px 50px; }
     .opening #lid-airmail { transform: scaleY(-1); }
     .opening #lid-jewel { transform: translateY(-46px) rotate(-6deg); }
+    .print-btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
     .open-btn, .send-btn { min-height: 58px; padding: 14px 34px; border: 0; border-radius: 16px; background: var(--main); color: var(--on-main); font-weight: 600; font-size: 19px; }
+    /* Saying thank you comes first */
+    .print-btn { display: block; padding: 12px 32px; border: 2px solid var(--main); background: none; color: var(--main); text-align: center; text-decoration: none; }
 
     #story:focus { outline: none; }
     #story { display: flex; flex-direction: column; gap: 32px; }
@@ -98,8 +101,8 @@
     .voice audio { width: 100%; }
     .voice img { width: 100%; border-radius: 14px; }
     .voice p { font-size: 20px; line-height: 1.6; white-space: pre-wrap; }
-    .care, .thanks { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .care h2, .thanks h2 { font-size: 23px; }
+    .care, .label, .thanks { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .care h2, .label h2, .thanks h2 { font-size: 23px; }
     textarea { width: 100%; min-height: 110px; padding: 14px; border: 1px solid var(--field-line); border-radius: 12px; font: inherit; background: var(--field); color: inherit; }
     .error { color: var(--bad); font-weight: 600; }
 
@@ -116,7 +119,7 @@
     [data-theme="album"] figcaption { font-family: var(--hand); font-size: 27px; line-height: 1.25; color: var(--ink); text-align: center; margin-top: 18px; }
     [data-theme="album"] .object h2 { text-align: center; }
     [data-theme="album"] .facts { text-align: center; }
-    [data-theme="album"] .care, [data-theme="album"] .thanks, [data-theme="album"] textarea { border-radius: 4px; }
+    [data-theme="album"] .care, [data-theme="album"] .label, [data-theme="album"] .thanks, [data-theme="album"] textarea { border-radius: 4px; }
     [data-theme="album"] .open-btn, [data-theme="album"] .send-btn { border-radius: 4px; }
 
     [data-theme="airmail"] .note { background: var(--card); text-align: left; padding: 40px 24px 28px; position: relative; box-shadow: 0 2px 8px rgba(31,47,77,.16); }
@@ -130,7 +133,7 @@
     [data-theme="airmail"] .photo img, [data-theme="airmail"] .collection img { border-radius: 0; margin: 0; }
     [data-theme="airmail"] .collection img { margin-bottom: 18px; }
     [data-theme="airmail"] .voice p { font-size: 18px; line-height: 1.7; }
-    [data-theme="airmail"] .care, [data-theme="airmail"] .thanks, [data-theme="airmail"] textarea,
+    [data-theme="airmail"] .care, [data-theme="airmail"] .label, [data-theme="airmail"] .thanks, [data-theme="airmail"] textarea,
     [data-theme="airmail"] .open-btn, [data-theme="airmail"] .send-btn { border-radius: 2px; }
 
     [data-theme="jewel"] .object figure, [data-theme="jewel"] .voice .photo { margin-left: 10px; margin-right: 10px; }
@@ -275,7 +278,13 @@
       }
       openBtn.classList.remove('hidden');
 
+      const anchor = (h) => 'h-' + h.id.slice(0, 8);
+      // Someone scanned the label on this heirloom
+      const scanned = isPreview ? undefined : gift.heirlooms.find((h) => '#' + anchor(h) === location.hash);
+
       function buildStory() {
+        const many = Boolean(gift.collection);
+        if (scanned) buildHeirloom(scanned, many);
         if (gift.giftMessage) {
           const note = el('section', 'note');
           note.appendChild(el('p', 'message serif', gift.giftMessage));
@@ -283,10 +292,10 @@
           story.appendChild(note);
         }
 
-        const many = Boolean(gift.collection);
         if (many) story.appendChild(buildCollection());
-        gift.heirlooms.forEach((h, i) => buildHeirloom(h, i, many));
-        story.appendChild(buildThanks());
+        gift.heirlooms.forEach((h) => { if (h !== scanned) buildHeirloom(h, many); });
+        if (!scanned || !gift.thankYouSent) story.appendChild(buildThanks());
+        story.appendChild(buildLabel(many));
       }
 
       function buildCollection() {
@@ -296,9 +305,9 @@
         intro.appendChild(el('h2', '', c.name));
         if (c.description) intro.appendChild(el('p', 'facts', c.description));
         const list = document.createElement('ul');
-        gift.heirlooms.forEach((h, i) => {
+        gift.heirlooms.forEach((h) => {
           const link = el('a', '', h.title);
-          link.href = '#item-' + i;
+          link.href = '#' + anchor(h);
           const row = document.createElement('li');
           row.appendChild(link);
           list.appendChild(row);
@@ -307,9 +316,9 @@
         return intro;
       }
 
-      function buildHeirloom(h, index, many) {
+      function buildHeirloom(h, many) {
         const object = el('section', 'object');
-        object.id = 'item-' + index;
+        object.id = anchor(h);
         h.photos.forEach((p) => object.appendChild(photo(p, h.title)));
         object.appendChild(el('h2', '', h.title));
         const facts = [h.originalOwner ? 'Once belonged to ' + h.originalOwner : '', h.era, h.origin].filter(Boolean);
@@ -351,6 +360,28 @@
           care.appendChild(el('p', '', h.careInstructions));
           story.appendChild(care);
         }
+      }
+
+      function buildLabel(many) {
+        const card = el('section', 'label');
+        card.appendChild(el('h2', '', many ? 'Labels for your heirlooms' : 'A label for your heirloom'));
+        card.appendChild(el('p', '', many
+          ? 'Print the labels and put each one on its heirloom. Scan the code, and its story opens again.'
+          : 'Print it and put it on the heirloom. Scan the code, and its story opens again.'));
+        const print = el('a', 'send-btn print-btn', many ? 'Print the labels' : 'Print the label');
+        print.href = api + '/labels';
+        print.target = '_blank';
+        print.rel = 'noopener';
+        const hint = el('p', 'muted', 'Anyone who scans the code can see this gift.');
+        hint.setAttribute('role', 'status');
+        if (isPreview) {
+          print.addEventListener('click', (event) => {
+            event.preventDefault();
+            hint.textContent = 'Printing is turned off in preview.';
+          });
+        }
+        card.append(print, hint);
+        return card;
       }
 
       function buildThanks() {
@@ -401,7 +432,7 @@
         opened = true;
         if (!isPreview) fetch(api + '/opened', { method: 'POST' }).catch(() => {});
         parcel.classList.add('opening');
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const still = scanned || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => {
           buildStory();
           wrapped.classList.add('hidden');
@@ -411,6 +442,7 @@
           story.focus({ preventScroll: true });
         }, still ? 0 : 750);
       }
+      if (scanned) open();
       openBtn.addEventListener('click', open);
       parcel.addEventListener('click', open);
     })();
