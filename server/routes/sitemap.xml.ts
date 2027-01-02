@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 
-const STATIC_ROUTES = ['/', '/sapid', '/sapid/recipe-extractor', '/blog', '/blog/de', '/services', '/contact', '/privacy', '/terms']
+const STATIC_ROUTES = ['/', '/sapid', '/sapid/recipe-extractor', '/thingstold', '/thingstold/help', '/blog', '/blog/de', '/services', '/contact', '/privacy', '/terms']
 
 export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public

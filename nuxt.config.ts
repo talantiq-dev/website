@@ -21,7 +21,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sapid', '/sapid/recipe-extractor', '/blog', '/blog/de', '/privacy', '/terms', '/delete', '/contact', '/services', '/s', '/j', '/sitemap.xml', '/recipes/garlic-butter-seafood-pasta', '/thingstold/privacy', '/thingstold/terms', '/thingstold/help']
+      routes: ['/', '/sapid', '/sapid/recipe-extractor', '/blog', '/blog/de', '/privacy', '/terms', '/delete', '/contact', '/services', '/s', '/j', '/sitemap.xml', '/recipes/garlic-butter-seafood-pasta', '/thingstold', '/thingstold/privacy', '/thingstold/terms', '/thingstold/help']
     }
   },
   app: {

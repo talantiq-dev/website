@@ -2,6 +2,7 @@
 const items = [
   { label: 'Sapid', to: '/sapid' },
   { label: 'Free recipe tool', to: '/sapid/recipe-extractor' },
+  { label: 'Things Told', to: '/thingstold' },
   { label: 'Blog', to: '/blog' },
   { label: 'Services', to: '/services' },
 ]

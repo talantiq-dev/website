@@ -10,6 +10,15 @@ const columns = [
     ],
   },
   {
+    title: 'Things Told',
+    links: [
+      { label: 'The app', to: '/thingstold' },
+      { label: 'Help', to: '/thingstold/help' },
+      { label: 'Privacy', to: '/thingstold/privacy' },
+      { label: 'Terms', to: '/thingstold/terms' },
+    ],
+  },
+  {
     title: 'Company',
     links: [
       { label: 'Services', to: '/services' },
@@ -27,7 +36,7 @@ const columns = [
       <div class="footer-brand">
         <Logo class="footer-logo" />
         <p class="tagline">
-          Makers of Sapid, the meal planner that turns saved recipes into dinner.
+          Makers of Sapid, the meal planner that turns saved recipes into dinner, and Things Told, the notebook for family heirlooms and their stories.
         </p>
         <p class="copyright">
           © {{ new Date().getFullYear() }} Talentiq Solutions. All rights reserved.
@@ -112,7 +121,7 @@ const columns = [
 
 @media (min-width: 768px) {
   .footer-content {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
   }
 }
 </style>
